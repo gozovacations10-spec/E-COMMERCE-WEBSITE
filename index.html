@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITE GADGETS - Smart Gadgets, Better Everyday</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-blue: #1f5ba8;
+            --secondary-blue: #2c7ac4;
+            --dark-bg: #0f1419;
+            --light-gray: #f5f5f5;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --border-color: #e0e0e0;
+            --success-green: #27ae60;
+            --error-red: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav a:hover {
+            color: var(--primary-blue);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--text-dark);
+            transition: color 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            color: var(--primary-blue);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(31, 91, 168, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-gray);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .product-hero {
+            width: 150px;
+            height: 150px;
+            background-color: var(--light-gray);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 3rem 2rem;
+            background-color: var(--light-gray);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .category-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Featured Products Section */
+        .featured {
+            padding: 4rem 2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--error-red);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wishlist-btn:hover {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .price-current {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .price-original {
+            font-size: 1rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+
+        .rating {
+            color: #ffc107;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-small-primary {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-small-primary:hover {
+            background-color: var(--secondary-blue);
+        }
+
+        .btn-small-secondary {
+            background-color: var(--light-gray);
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-small-secondary:hover {
+            background-color: var(--border-color);
+        }
+
+        /* Special Offers Section */
+        .offers {
+            padding: 4rem 2rem;
+            background-color: var(--dark-bg);
+            color: white;
+        }
+
+        .offers-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .offers-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background-color: var(--error-red);
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .offers-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #d0d0d0;
+        }
+
+        .offers-image {
+            width: 100%;
+            height: 300px;
+            background-color: #1a2530;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        /* Why Choose Us Section */
+        .why-us {
+            padding: 4rem 2rem;
+            background-color: var(--light-gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .feature-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            padding: 4rem 2rem;
+        }
+
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .carousel {
+            position: relative;
+            background-color: var(--light-gray);
+            border-radius: 12px;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .carousel-content {
+            display: none;
+            text-align: center;
+        }
+
+        .carousel-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reviewer-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .reviewer-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .review-text {
+            color: var(--text-light);
+            margin: 1rem 0;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .carousel-btn {
+            background-color: white;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #d0d0d0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background-color: var(--primary-blue);
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        /* Newsletter/Contact Section */
+        .contact {
+            padding: 4rem 2rem;
+            background-color: var(--dark-bg);
+            color: white;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .contact p {
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            color: #d0d0d0;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover:not(:disabled) {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(31, 91, 168, 0.3);
+        }
+
+        .form-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-message.success {
+            background-color: var(--success-green);
+            color: white;
+        }
+
+        .form-message.error {
+            background-color: var(--error-red);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1f2e;
+            color: #d0d0d0;
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #d0d0d0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-blue);
+        }
+
+        .footer-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-description {
+            color: #d0d0d0;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #2a3541;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary-blue);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2a3541;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 1rem;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-image {
+                gap: 1rem;
+            }
+
+            .product-hero {
+                width: 120px;
+                height: 120px;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+
+            .product-card {
+                margin: 0;
+            }
+
+            .offers-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .offers-content h2 {
+                font-size: 1.8rem;
+            }
+
+            .offers-image {
+                height: 200px;
+                font-size: 3rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                max-width: 100%;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                padding: 0.8rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .header-icons {
+                gap: 1rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .categories {
+                padding: 2rem 1rem;
+            }
+
+            .featured {
+                padding: 2rem 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offers {
+                padding: 2rem 1rem;
+            }
+
+            .discount-badge {
+                font-size: 1.5rem;
+            }
+
+            .why-us {
+                padding: 2rem 1rem;
+            }
+
+            .reviews {
+                padding: 2rem 1rem;
+            }
+
+            .contact {
+                padding: 2rem 1rem;
+            }
+
+            .contact h2 {
+                font-size: 1.5rem;
+            }
+
+            footer {
+                padding: 2rem 1rem 1rem;
+            }
+
+            .footer-logo {
+                font-size: 1rem;
+            }
+        }
+    </style>
+
+    <script>
+        // Configuration
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5HOZ5b1_NFRLcIGcxmaAywJWFxod90fBwv5a2JFIM_t4xCTWcRlXR_Q_91DWQFeI1xQ/exec";
+        const PAYMENT_URL = "https://payments.cashfree.com/forms/getaudit";
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCarousel();
+            initializeForm();
+            initializePaymentButtons();
+        });
+
+        // Carousel functionality
+        let currentReview = 0;
+        const reviews = [
+            {
+                name: "Sarah Johnson",
+                rating: "★★★★★",
+                text: "Amazing products! The quality is exceptional and delivery was super fast. Highly recommend Elite Gadgets!"
+            },
+            {
+                name: "Michael Chen",
+                rating: "★★★★★",
+                text: "Best place to buy gadgets online. Great prices, excellent customer service, and authentic products."
+            },
+            {
+                name: "Emma Davis",
+                rating: "★★★★★",
+                text: "Love shopping here! The smart watch I bought is fantastic. Will definitely order more gadgets."
+            },
+            {
+                name: "James Wilson",
+                rating: "★★★★★",
+                text: "Impressed with the premium quality and the competitive pricing. Elite Gadgets is my go-to store!"
+            }
+        ];
+
+        function initializeCarousel() {
+            renderCarousel();
+        }
+
+        function renderCarousel() {
+            const carouselContent = document.querySelectorAll('.carousel-content');
+            const indicators = document.querySelectorAll('.indicator');
+
+            carouselContent.forEach((el, index) => {
+                el.classList.remove('active');
+                if (index === currentReview) {
+                    el.classList.add('active');
+                }
+            });
+
+            indicators.forEach((el, index) => {
+                el.classList.remove('active');
+                if (index === currentReview) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        function nextReview() {
+            currentReview = (currentReview + 1) % reviews.length;
+            renderCarousel();
+        }
+
+        function prevReview() {
+            currentReview = (currentReview - 1 + reviews.length) % reviews.length;
+            renderCarousel();
+        }
+
+        function goToReview(index) {
+            currentReview = index;
+            renderCarousel();
+        }
+
+        // Form functionality
+        function initializeForm() {
+            const form = document.getElementById('contactForm');
+            if (form) {
+                form.addEventListener('submit', handleFormSubmit);
+            }
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const submitBtn = document.getElementById('submitBtn');
+            const message = document.getElementById('formMessage');
+
+            // Validate fields
+            if (!name || !email || !phone) {
+                showMessage('Please fill in all fields', 'error');
+                return;
+            }
+
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage('Please enter a valid email address', 'error');
+                return;
+            }
+
+            // Validate phone format (basic check)
+            const phoneRegex = /^[0-9\s\-\+\(\)]{7,}$/;
+            if (!phoneRegex.test(phone)) {
+                showMessage('Please enter a valid phone number', 'error');
+                return;
+            }
+
+            // Disable submit button and show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            // Build the URL with parameters
+            const url = SCRIPT_URL + "?" + new URLSearchParams({
+                name: name,
+                email: email,
+                phone: phone
+            });
+
+            // Send the request using GET with no-cors
+            fetch(url, {
+                method: "GET",
+                mode: "no-cors"
+            })
+            .then(() => {
+                showMessage('Thank you! Your message has been received. We\'ll get back to you soon.', 'success');
+                document.getElementById('contactForm').reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+            })
+            .catch(() => {
+                showMessage('Thank you! Your message has been received. We\'ll get back to you soon.', 'success');
+                document.getElementById('contactForm').reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+            });
+        }
+
+        function showMessage(text, type) {
+            const message = document.getElementById('formMessage');
+            message.textContent = text;
+            message.className = 'form-message ' + type;
+            message.style.display = 'block';
+
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 5000);
+        }
+
+        // Payment button functionality
+        function initializePaymentButtons() {
+            const paymentBtns = document.querySelectorAll('[data-payment]');
+            paymentBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    window.location.href = PAYMENT_URL;
+                });
+            });
+        }
+
+        // Add to cart functionality (placeholder)
+        function addToCart(productName) {
+            alert(productName + ' added to cart!');
+        }
+
+        // Wishlist toggle
+        function toggleWishlist(btn) {
+            btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+        }
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">ELITE GADGETS</a>
+            <nav class="nav">
+                <a href="#products">Products</a>
+                <a href="#offers">Special Offers</a>
+                <a href="#why-us">Why Us</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="header-icons">
+                <button class="icon-btn" title="Search">🔍</button>
+                <button class="icon-btn" title="Account">👤</button>
+                <button class="icon-btn" title="Wishlist">❤️</button>
+                <button class="icon-btn" title="Cart">🛒</button>
+                <button class="menu-toggle">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Smart Gadgets, Better Everyday.</h1>
+            <p>Discover innovative and premium gadgets to enhance your lifestyle. Everything you need for a connected world.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">Explore Products</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Contact Us</button>
+            </div>
+            <div class="hero-image">
+                <div class="product-hero">⌚</div>
+                <div class="product-hero">🎧</div>
+                <div class="product-hero">🔋</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="section-container">
+            <h2 class="section-title">Shop By Category</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">⌚</div>
+                    <h3>Smart Watches</h3>
+                    <p>Track your fitness and stay connected</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎧</div>
+                    <h3>Wireless Earbuds</h3>
+                    <p>Premium audio quality on the go</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔊</div>
+                    <h3>Bluetooth Speakers</h3>
+                    <p>Crystal clear sound anywhere</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔋</div>
+                    <h3>Power Banks</h3>
+                    <p>Never run out of battery</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">📱</div>
+                    <h3>Mobile Accessories</h3>
+                    <p>Protect and enhance your phone</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">💡</div>
+                    <h3>Smart Gadgets</h3>
+                    <p>Transform your home experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured" id="products">
+        <div class="section-container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="products-grid">
+                <!-- Smart Watch -->
+                <div class="product-card">
+                    <div class="product-image">
+                        ⌚
+                        <span class="product-badge">-20%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">🤍</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Smart Watch Pro</div>
+                        <div class="product-price">
+                            <span class="price-current">₹5,999</span>
+                            <span class="price-original">₹7,499</span>
+                        </div>
+                        <div class="rating">★★★★★ (234)</div>
+                        <div class="product-buttons">
+                            <button class="btn-small btn-small-primary" onclick="addToCart('Smart Watch Pro')">Add to Cart</button>
+                            <button class="btn-small btn-small-secondary" data-payment>Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wireless Earbuds -->
+                <div class="product-card">
+                    <div class="product-image">
+                        🎧
+                        <span class="product-badge">-15%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">🤍</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Wireless Earbuds</div>
+                        <div class="product-price">
+                            <span class="price-current">₹2,999</span>
+                            <span class="price-original">₹3,499</span>
+                        </div>
+                        <div class="rating">★★★★☆ (187)</div>
+                        <div class="product-buttons">
+                            <button class="btn-small btn-small-primary" onclick="addToCart('Wireless Earbuds')">Add to Cart</button>
+                            <button class="btn-small btn-small-secondary" data-payment>Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bluetooth Speaker -->
+                <div class="product-card">
+                    <div class="product-image">
+                        🔊
+                        <span class="product-badge">-10%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">🤍</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Bluetooth Speaker</div>
+                        <div class="product-price">
+                            <span class="price-current">₹3,499</span>
+                            <span class="price-original">₹3,999</span>
+                        </div>
+                        <div class="rating">★★★★★ (156)</div>
+                        <div class="product-buttons">
+                            <button class="btn-small btn-small-primary" onclick="addToCart('Bluetooth Speaker')">Add to Cart</button>
+                            <button class="btn-small btn-small-secondary" data-payment>Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Power Bank -->
+                <div class="product-card">
+                    <div class="product-image">
+                        🔋
+                        <span class="product-badge">-25%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">🤍</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Power Bank 20000mAh</div>
+                        <div class="product-price">
+                            <span class="price-current">₹1,499</span>
+                            <span class="price-original">₹1,999</span>
+                        </div>
+                        <div class="rating">★★★★★ (289)</div>
+                        <div class="product-buttons">
+                            <button class="btn-small btn-small-primary" onclick="addToCart('Power Bank')">Add to Cart</button>
+                            <button class="btn-small btn-small-secondary" data-payment>Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- USB-C Cable -->
+                <div class="product-card">
+                    <div class="product-image">
+                        🔌
+                        <span class="product-badge">-5%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">🤍</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">USB-C Charging Cable</div>
+                        <div class="product-price">
+                            <span class="price-current">₹399</span>
+                            <span class="price-original">₹499</span>
+                        </div>
+                        <div class="rating">★★★★☆ (98)</div>
+                        <div class="product-buttons">
+                            <button class="btn-small btn-small-primary" onclick="addToCart('USB-C Cable')">Add to Cart</button>
+                            <button class="btn-small btn-small-secondary" data-payment>Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portable Charger -->
+                <div class="product-card">
+                    <div class="product-image">
+                        ⚡
+                        <span class="product-badge">-30%</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">🤍</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Fast Charging Station</div>
+                        <div class="product-price">
+                            <span class="price-current">₹2,499</span>
+                            <span class="price-original">₹3,499</span>
+                        </div>
+                        <div class="rating">★★★★★ (167)</div>
+                        <div class="product-buttons">
+                            <button class="btn-small btn-small-primary" onclick="addToCart('Charging Station')">Add to Cart</button>
+                            <button class="btn-small btn-small-secondary" data-payment>Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section class="offers" id="offers">
+        <div class="offers-container">
+            <div class="offers-content">
+                <h2>LIMITED TIME</h2>
+                <div class="discount-badge">UP TO 40% OFF</div>
+                <p>Get exclusive discounts on premium gadgets. Don't miss out on this incredible opportunity to upgrade your tech collection at unbeatable prices!</p>
+                <button class="btn btn-primary" data-payment>Shop Now</button>
+            </div>
+            <div class="offers-image">🎉</div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us" id="why-us">
+        <div class="section-container">
+            <h2 class="section-title">Why Choose Us</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✨</div>
+                    <h3>Premium Products</h3>
+                    <p>Carefully selected gadgets with the highest quality standards and latest technology.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <h3>Best Prices</h3>
+                    <p>Competitive pricing with regular discounts and exclusive deals for our valued customers.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Quick and reliable shipping across the country. Track your order in real-time.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Payments</h3>
+                    <p>100% secure payment processing with multiple payment options for your convenience.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">↩️</div>
+                    <h3>Easy Returns</h3>
+                    <p>Hassle-free returns and exchanges within 30 days of purchase. No questions asked.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📞</div>
+                    <h3>24/7 Support</h3>
+                    <p>Dedicated customer support team ready to help you anytime, any day of the week.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="reviews-container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="carousel">
+                <div class="carousel-content active">
+                    <div class="reviewer-image">😊</div>
+                    <div class="reviewer-name">Sarah Johnson</div>
+                    <div class="rating">★★★★★</div>
+                    <div class="review-text">"Amazing products! The quality is exceptional and delivery was super fast. Highly recommend Elite Gadgets!"</div>
+                </div>
+                <div class="carousel-content">
+                    <div class="reviewer-image">😄</div>
+                    <div class="reviewer-name">Michael Chen</div>
+                    <div class="rating">★★★★★</div>
+                    <div class="review-text">"Best place to buy gadgets online. Great prices, excellent customer service, and authentic products."</div>
+                </div>
+                <div class="carousel-content">
+                    <div class="reviewer-image">🥰</div>
+                    <div class="reviewer-name">Emma Davis</div>
+                    <div class="rating">★★★★★</div>
+                    <div class="review-text">"Love shopping here! The smart watch I bought is fantastic. Will definitely order more gadgets."</div>
+                </div>
+                <div class="carousel-content">
+                    <div class="reviewer-image">😍</div>
+                    <div class="reviewer-name">James Wilson</div>
+                    <div class="rating">★★★★★</div>
+                    <div class="review-text">"Impressed with the premium quality and the competitive pricing. Elite Gadgets is my go-to store!"</div>
+                </div>
+                
+                <div class="carousel-controls">
+                    <button class="carousel-btn" onclick="prevReview()">←</button>
+                    <button class="carousel-btn" onclick="nextReview()">→</button>
+                </div>
+                <div class="carousel-indicators">
+                    <span class="indicator active" onclick="goToReview(0)"></span>
+                    <span class="indicator" onclick="goToReview(1)"></span>
+                    <span class="indicator" onclick="goToReview(2)"></span>
+                    <span class="indicator" onclick="goToReview(3)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Newsletter Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <h2>Ready to Upgrade Your Everyday?</h2>
+            <p>Get in touch with us or stay updated with the latest gadgets and exclusive offers.</p>
+            <form id="contactForm">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" placeholder="Your Phone Number" required>
+                </div>
+                <button type="submit" class="form-submit" id="submitBtn">Send Message</button>
+                <div class="form-message" id="formMessage"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">ELITE GADGETS</div>
+                <p class="footer-description">Your trusted destination for premium gadgets and smart devices. Enhancing your lifestyle with cutting-edge technology.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" title="Facebook">f</a>
+                    <a href="#" class="social-icon" title="Twitter">𝕏</a>
+                    <a href="#" class="social-icon" title="Instagram">📷</a>
+                    <a href="#" class="social-icon" title="LinkedIn">in</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="#products">Smart Watches</a></li>
+                    <li><a href="#products">Wireless Earbuds</a></li>
+                    <li><a href="#products">Bluetooth Speakers</a></li>
+                    <li><a href="#products">Power Banks</a></li>
+                    <li><a href="#products">Mobile Accessories</a></li>
+                    <li><a href="#products">View All Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Support</h3>
+                <ul>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Support Ticket</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                    <li><a href="#">Warranty Info</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Elite Gadgets. All rights reserved. | Design by Elite Gadgets Team</p>
+        </div>
+    </footer>
+</body>
+</html>
